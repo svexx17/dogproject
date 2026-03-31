@@ -1,0 +1,252 @@
+/* Общие стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Навигация */
+.navbar {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+/* Логотип */
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 70px; /* изначально */
+    width: auto;
+}
+
+/* Меню навигации */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+/* Ссылки */
+.nav-link {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #853a54;
+}
+
+/* Гамбургер (для мобильных) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background: #333;
+    margin: 3px 0;
+    transition: 0.3s;
+}
+
+/* Герой секция */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('images_nav/navbar.jpg') center/cover no-repeat;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    margin-top: 100px;
+}
+
+.hero-content h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 12px 30px;
+    background: #ba758d;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+/* разделы */
+.about {
+    padding: 80px 20px;
+    background-color: #fff;
+}
+
+.about h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.about p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: justify;
+}
+
+/* Отзывы */
+.testimonials {
+    padding: 80px 20px;
+    background-color: #f2f2f2;
+}
+
+.testimonials h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.testimonial-card {
+    display: block;
+    background-color: #fff;
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.testimonial-inner {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.testimonial-logo {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.testimonial-content p {
+    font-size: 1rem;
+}
+
+.testimonial-content span {
+    display: block;
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+/* FOOTER */
+footer {
+    padding: 40px 20px;
+    text-align: center;
+    background-color: #222;
+    color: #fff;
+}
+
+footer p {
+    font-size: 1rem;
+}
+
+/* Медиазапросы для мобильных устройств */
+@media (max-width: 768px) {
+    /* Изначально скрываем меню на мобильных */
+    .nav-menu {
+        position: fixed;
+        top: 70px; /* чуть ниже шапки */
+        left: -100%;
+        width: 250px;
+        height: calc(100% - 70px);
+        background: #fff;
+        flex-direction: column;
+        padding: 20px;
+        transition: left 0.3s ease;
+        z-index: 999;
+    }
+    /* открываем меню при активной класс */
+    .nav-menu.active {
+        left: 0;
+    }
+    /* отображение гамбургера */
+    .hamburger {
+        display: flex;
+        width: 30px;
+        height: 25px;
+        justify-content: space-between;
+    }
+    /* уменьшаем логотип */
+    .logo img {
+        height: 50px;
+    }
+    /* масштаб текста */
+    section {
+        padding: 40px 20px;
+    }
+    /* Размер шрифтов */
+    .about h2 {
+        font-size: 2rem;
+    }
+    h2 {
+        font-size: 2rem;
+    }
+    p {
+        font-size: 1rem;
+    }
+}
